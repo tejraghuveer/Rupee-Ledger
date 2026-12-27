@@ -1,16 +1,71 @@
-# React + Vite
+# Rupee Ledger
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A personal daily expense tracker that runs entirely in your browser. Log what you spend, see it on a calendar, and check your monthly summary — no account, no server, your data stays on your device.
 
-Currently, two official plugins are available:
+Built with React + Vite as an installable PWA, with expenses stored locally in IndexedDB (via Dexie), so it keeps working offline after the first load.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Add / edit / delete expenses** — title, amount (₹), category, notes, date and time
+- **Dashboard** — recent expenses at a glance
+- **Calendar view** — see spending day by day
+- **History** — search by title/notes, filter by category or month
+- **Monthly summary** — totals broken down by category
+- **Categories** — Food, Travel, Tea/Coffee, Shopping, Entertainment, Home, Medical, Education, Recharge, Work, Others
+- **Backup & restore** — export all expenses as a JSON file and restore from it later (Settings)
+- **Demo data** — load sample expenses from Settings to try the app out
+- **Dark / light theme** — follows your system preference, switchable in the app
+- **Offline-first PWA** — installable on your phone home screen, works without internet
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it locally
 
-## Expanding the Oxlint configuration
+You need Node.js installed. Then:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+git clone https://github.com/tejraghuveer/Rupee-Ledger.git
+cd Rupee-Ledger
+npm install
+npm run dev
+```
+
+Open the local URL Vite prints (usually `http://localhost:5173`).
+
+Other scripts:
+
+```bash
+npm run build    # production build into dist/
+npm run preview  # preview the production build
+npm run lint     # run oxlint
+```
+
+## How your data is stored
+
+Expenses are saved in your browser's IndexedDB database (`ExpenseTrackerDatabase`), not on any server. That means:
+
+- Clearing site data / browser storage deletes your expenses — use the JSON backup in Settings if you want to keep them.
+- Your data does not sync between devices; export on one device and restore on the other to move it.
+
+## Project structure
+
+```
+src/
+  App.jsx            # main app, screen navigation, theme
+  db.js              # Dexie/IndexedDB setup + expense helpers (add, search, backup)
+  constants.js       # expense categories
+  components/
+    Dashboard.jsx        # home screen with recent expenses
+    CalendarView.jsx     # calendar of daily spending
+    HistoryView.jsx      # searchable, filterable expense list
+    MonthlySummary.jsx   # monthly totals by category
+    AddExpenseForm.jsx   # add / edit expense form
+    ExpenseDetailsSheet.jsx
+    SettingsSheet.jsx    # backup, restore, demo data, clear data
+    ConfirmationDialog.jsx
+```
+
+## Tech stack
+
+- React 19 + Vite
+- Dexie (IndexedDB) for offline local storage
+- vite-plugin-pwa for installable/offline support
+- Material Symbols icons + Inter font
